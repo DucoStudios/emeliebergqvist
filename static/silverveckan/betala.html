@@ -12,26 +12,20 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="demo-bar">Förhandsvisning. Inget skickas eller debiteras.</div>
 <div class="navbar"><div class="wrap top"><a class="logo" href="index.html">Silverveckan <span>i Languedoc</span></a><nav><a href="index.html">Tillbaka till veckan</a></nav></div></div>
 
 <section style="padding-top:64px">
   <div class="wrap grid">
     <div class="label"><b>Säkra platsen</b>Silverveckan, mars 2027</div>
     <div class="body"><h1 style="font-size:clamp(2.2rem,4.6vw,3.8rem)">Välj hur du vill betala.</h1></div>
-    <form class="form" onsubmit="event.preventDefault();location.href='valkommen.html'">
-      <label>Betalning</label>
+    <div class="form">
       <div class="choice">
-        <label><input type="radio" name="plan" checked> <span><b>Betala allt direkt, 35 700 kr</b><br><small style="color:var(--ink-2)">Dras nu, sedan är allt klart.</small></span></label>
-        <label><input type="radio" name="plan"> <span><b>Dela på tre, 3 × 11 900 kr</b><br><small style="color:var(--ink-2)">11 900 kr nu, sedan 11 900 kr en månad senare och 11 900 kr två månader senare, automatiskt på samma kort.</small></span></label>
+        <a class="paylink" href="https://silverveckan.ducovera.com/kop/11"><span><b>Betala allt direkt, 35 700 kr</b><br><small>Dras nu, sedan är allt klart.</small></span><i class="fa-solid fa-arrow-right"></i></a>
+        <a class="paylink" href="https://silverveckan.ducovera.com/kop/12"><span><b>Dela på tre, 3 × 11 900 kr</b><br><small>11 900 kr nu, sedan en och två månader senare, automatiskt på samma kort.</small></span><i class="fa-solid fa-arrow-right"></i></a>
       </div>
-      <label for="n">Namn</label><input id="n" required>
-      <label for="e">E-post</label><input id="e" type="email" required>
-      <label>Kort</label>
-      <div style="background:#fff;border:1px solid var(--line);padding:18px;color:var(--ink-2);font-size:.95rem"><i class="fa-regular fa-credit-card" style="margin-right:10px"></i>Här kommer Stripes kortfält i skarp version.</div>
-      <button class="btn" type="submit">Betala och säkra platsen <i class="fa-solid fa-lock" style="margin-left:10px"></i></button>
+      <p class="fine"><i class="fa-solid fa-lock" style="margin-right:6px"></i>Du betalar säkert med kort hos Stripe. Efter köpet får du ett kvitto och tillgång till deltagargruppen.</p>
       <p class="fine">Platsen kan överlåtas till någon annan. Det du betalat återbetalas inte. Om veckan ställs in får du tillbaka allt du betalat.</p>
-    </form>
+    </div>
   </div>
 </section>
 <footer><div class="wrap"><span class="logo">Silverveckan <span>i Languedoc</span></span><a href="/" style="text-decoration:none">emeliebergqvist.com</a></div></footer>

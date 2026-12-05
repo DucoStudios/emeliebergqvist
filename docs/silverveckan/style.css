@@ -262,3 +262,8 @@ footer .logo{color:#f6f1e6}
   .hero-actions .btn{flex:1 1 100%;text-align:center}
   .inline-form{flex-direction:column}
 }
+
+.paylink{display:flex;justify-content:space-between;align-items:center;gap:16px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:18px 20px;text-decoration:none;color:var(--ink);transition:border-color .15s,transform .15s}
+.paylink:hover{border-color:var(--shutter);transform:translateY(-2px)}
+.paylink small{color:var(--ink-2)}
+.paylink i{color:var(--shutter)}
