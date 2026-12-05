@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ansök om en plats | Silverveckan i Languedoc</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="demo-bar">Förhandsvisning. Inget skickas eller debiteras.</div>
+<div class="navbar"><div class="wrap top"><a class="logo" href="index.html">Silverveckan <span>i Languedoc</span></a><nav><a href="index.html">Tillbaka till veckan</a></nav></div></div>
+
+<section style="padding-top:64px">
+  <div class="wrap grid">
+    <div class="label"><b>Ansökan</b>Tar två minuter</div>
+    <div class="body"><h1 style="font-size:clamp(2.2rem,4.6vw,3.8rem)">Berätta lite om dig.</h1>
+    <p style="margin-top:24px;color:var(--ink-2)">Tio platser, en grupp. Emelie läser varje ansökan och ringer dig inom två dagar. Du betalar först när ni pratat och du vet att veckan passar.</p></div>
+    <form class="form" action="tack.html" onsubmit="event.preventDefault();location.href='tack.html'">
+      <label for="n">Namn</label><input id="n" required autocomplete="name">
+      <label for="e">E-post</label><input id="e" type="email" required autocomplete="email">
+      <label for="t">Telefon <small>så att Emelie kan ringa</small></label><input id="t" type="tel" required autocomplete="tel">
+      <label>Har du gjort silversmide förut?</label>
+      <div class="choice">
+        <label><input type="radio" name="erf" required> Nej, aldrig</label>
+        <label><input type="radio" name="erf"> Någon kurs eller lite hemma</label>
+        <label><input type="radio" name="erf"> Ja, jag är ganska van</label>
+      </div>
+      <label>Hur vill du bo?</label>
+      <div class="choice">
+        <label><input type="radio" name="bo" required> Eget rum om det går</label>
+        <label><input type="radio" name="bo"> Delar gärna med någon jag reser med</label>
+        <label><input type="radio" name="bo"> Spelar ingen roll</label>
+      </div>
+      <label for="v">Varför vill du följa med? <small>några rader räcker</small></label><textarea id="v"></textarea>
+      <label for="k">Något vi behöver veta? <small>kost, allergier, rörlighet</small></label><input id="k">
+      <button class="btn" type="submit">Skicka ansökan <i class="fa-solid fa-arrow-right"></i></button>
+      <p class="fine">Vi använder dina uppgifter bara för att höra av oss om Silverveckan.</p>
+    </form>
+  </div>
+</section>
+<footer><div class="wrap"><span class="logo">Silverveckan <span>i Languedoc</span></span><a href="/" style="text-decoration:none">emeliebergqvist.com</a></div></footer>
+</body></html>
