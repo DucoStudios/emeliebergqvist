@@ -282,3 +282,7 @@ footer .logo-img img{height:104px}
 @media (max-width:560px){.logo-img img{height:56px}footer .logo-img img{height:85px}}
 
 .sunset img{display:block;width:100%;height:min(70vh,640px);object-fit:cover;object-position:50% 58%}
+
+.how-img{margin:24px 0 0}
+.how-img img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 62%;border-radius:999px 999px 6px 6px}
+@media (max-width:900px){.how-img{max-width:360px}}
