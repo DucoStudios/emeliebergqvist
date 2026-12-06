@@ -313,3 +313,7 @@ footer .logo-img img{height:104px}
 
 .how-label .how-h{font-size:clamp(1.9rem,3vw,2.5rem);color:var(--ink);margin-top:4px}
 .how-label .how-h em{display:block}
+
+.logo-img img{height:64px}
+footer .logo-img img{height:84px}
+@media (max-width:560px){.logo-img img{height:48px}footer .logo-img img{height:64px}}
