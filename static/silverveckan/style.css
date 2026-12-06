@@ -280,3 +280,5 @@ footer .logo{color:#f6f1e6}
 .logo-img img{display:block;height:76px;width:auto}
 footer .logo-img img{height:96px}
 @media (max-width:560px){.logo-img img{height:56px}footer .logo-img img{height:78px}}
+
+.sunset img{display:block;width:100%;height:min(70vh,640px);object-fit:cover;object-position:50% 58%}

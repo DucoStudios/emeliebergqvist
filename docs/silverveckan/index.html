@@ -17,7 +17,7 @@
 <meta property="og:locale" content="sv_SE">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://emeliebergqvist.com/silverveckan/bilder/dela.jpg">
-<meta name="robots" content="noindex, nofollow">
+<meta name="robots" content="index, follow">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -26,7 +26,6 @@
 </head>
 <body>
 
-<div class="demo-bar">Förhandsvisning. Datum, program och texter är förslag, inget skickas eller debiteras.</div>
 
 <div class="navbar">
   <div class="wrap top">
@@ -36,7 +35,7 @@
       <a href="#veckan">Veckan</a>
       <a href="#ingar">Det här ingår</a>
       <a href="#pris">Pris</a>
-      <a class="btn small" href="ansokan.html">Ansök<span class="hide-s"> om en plats</span></a>
+      <a class="btn small" href="betala.html">Boka<span class="hide-s"> din plats</span></a>
     </nav>
   </div>
 </div>
@@ -54,8 +53,8 @@
         <span><i class="fa-solid fa-route"></i> Dag i Pézenas</span>
       </div>
       <div class="cta">
-        <a class="btn" href="ansokan.html">Ansök om en plats <i class="fa-solid fa-arrow-right"></i></a>
-        <small>Ingen erfarenhet behövs. Anmälan stänger 31 december.</small>
+        <a class="btn" href="betala.html">Säkra din plats <i class="fa-solid fa-arrow-right"></i></a>
+        <small>Ingen erfarenhet behövs. Vill du prata först? <a href="ansokan.html">Skicka en fråga</a> så ringer Emelie.</small>
       </div>
     </div>
     <div class="arch">
@@ -216,7 +215,7 @@
         <div><h3>Betala allt direkt</h3><p>35 700 kr när du säkrar platsen. Sedan är allt klart.</p></div>
         <div><h3>Dela på tre</h3><p>3 × 11 900 kr. Första delen när du säkrar platsen, sedan dras resten automatiskt på kortet en och två månader senare.</p></div>
       </div>
-      <a class="btn light" href="ansokan.html">Ansök om en plats <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="btn light" href="betala.html">Säkra din plats <i class="fa-solid fa-arrow-right"></i></a>
       <div class="seats">
         Tio platser. Anmälan stänger 31 december eller när veckan är full.
         <div class="bar"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -227,11 +226,11 @@
 
 <section>
   <div class="wrap grid">
-    <div class="label"><b>Så går det till</b>Från ansökan till mars</div>
+    <div class="label"><b>Så går det till</b>Från bokning till mars</div>
     <div class="steps">
-      <div><h3>Du skickar en kort ansökan</h3><p>Två minuter. Vi vill lära känna dig lite, så att gruppen blir fin.</p></div>
-      <div><h3>Emelie ringer dig inom två dagar</h3><p>Fråga allt om veckan, boende i byn och resan. Ingen press.</p></div>
-      <div><h3>Du säkrar din plats</h3><p>Betala allt eller dela upp det. Bekräftelsen kommer direkt.</p></div>
+      <div><h3>Du säkrar din plats</h3><p>Betala allt direkt eller dela på tre. Bekräftelsen och inloggningen till Deltagarsidan kommer direkt i din mejl.</p></div>
+      <div><h3>Vi hjälper dig med boendet</h3><p>Du får vår lista med värdar i byn, och Emelie hjälper dig hitta det som passar dig.</p></div>
+      <div><h3>Lär känna gruppen</h3><p>På Deltagarsidan finns programmet, packlistan och gruppen där ni kan presentera er redan nu.</p></div>
       <div><h3>Vi ses i mars</h3><p>I februari får du packlista och resetips, och gruppen träffas på ett videosamtal innan resan.</p></div>
     </div>
   </div>
@@ -261,13 +260,34 @@
     <div class="intro center" style="text-align:center">
       <span class="eyebrow">Inte i mars?</span>
       <h2>Fler veckor kommer. Skriv upp dig så hör vi av oss först.</h2>
-      <form class="inline-form" onsubmit="event.preventDefault();this.innerHTML='<p style=&quot;margin:0;padding:13px 0;width:100%;text-align:center&quot;>Tack, du står på listan.</p>'">
-        <input type="email" required placeholder="Din e-post" aria-label="E-post">
+      <form class="inline-form" id="intresse">
+        <input type="email" name="email" required placeholder="Din e-post" aria-label="E-post">
+        <input type="text" name="webbplats" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
         <button class="btn" type="submit">Skriv upp mig</button>
       </form>
+      <p class="fine" style="margin-top:10px">Vi mejlar dig bara om kommande veckor. <a href="integritet.html">Integritet</a></p>
+      <script>
+      (function () {
+        var f = document.getElementById("intresse");
+        function post(magnet, data) { data.magnet = magnet; return fetch("https://portal.ducomaison.fr/api/list/subscribe", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { return { ok: r.ok, status: r.status, j: j }; }); }); }
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = f.email.value.trim();
+          if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
+          var data = { konto: "emelie", email: email, meddelande: "Intresselista: vill ha besked om kommande Silverveckor", kalla: "silverveckan-intresse", webbplats: f.webbplats.value || undefined };
+          f.querySelector("button").disabled = true;
+          post("silverveckan", Object.assign({}, data))
+            .then(function (r) { return r.status === 400 && /Okänd/.test(r.j.error || "") ? post("samarbete", Object.assign({}, data, { meddelande: "SILVERVECKAN-INTRESSE\n" + data.meddelande })) : r; })
+            .then(function (r) { if (!r.ok) throw 0; f.innerHTML = '<p style="margin:0;padding:13px 0;width:100%;text-align:center">Tack, du står på listan.</p>'; })
+            .catch(function () { f.querySelector("button").disabled = false; });
+        });
+      })();
+      </script>
     </div>
   </div>
 </section>
+
+<div class="sunset"><img src="bilder/solnedgang.jpg" alt="Solnedgång över lagunen i Languedoc" loading="lazy"></div>
 
 <footer>
   <div class="wrap">
