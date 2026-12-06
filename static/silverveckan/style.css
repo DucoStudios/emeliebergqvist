@@ -333,3 +333,5 @@ footer .logo-img img{height:84px}
 
 .top .logo-img img{height:80px}
 @media (max-width:560px){.top .logo-img img{height:60px}}
+
+.how-img .caption{font-size:1rem;margin-top:10px}
