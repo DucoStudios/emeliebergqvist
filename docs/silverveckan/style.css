@@ -289,3 +289,9 @@ footer .logo-img img{height:104px}
 
 .day .daytext p{margin:0 0 10px}
 .day .daytext p:last-child{margin-bottom:0}
+
+.stay{margin-top:40px;max-width:760px}
+.stay h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:500;margin-bottom:14px}
+.stay h3 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--shutter)}
+.stay p{color:var(--ink)}
+.stay .not{margin-top:8px}
