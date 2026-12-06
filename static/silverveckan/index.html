@@ -24,6 +24,18 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link rel="stylesheet" href="style.css">
 <script src="https://portal.ducomaison.fr/t.js" defer></script>
+<script>
+/* Börja alltid överst när sidan öppnas (mobilen mindes annars gammal position eller #-länk). */
+if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+(function () {
+  var hash = location.hash;
+  if (hash) history.replaceState(null, "", location.pathname + location.search);
+  function top() { window.scrollTo(0, 0); }
+  window.addEventListener("load", top);
+  window.addEventListener("pageshow", function (e) { if (e.persisted) top(); });
+  top();
+})();
+</script>
 </head>
 <body>
 
