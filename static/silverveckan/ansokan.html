@@ -56,7 +56,7 @@
         if (!f.namn.value.trim() || !f.telefon.value.trim()) { svar.textContent = "Fyll i namn och telefon."; return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { svar.textContent = "Skriv en giltig e-postadress."; return; }
         var kontakt = f.querySelector("input[name=kontakt]:checked");
-        var meddelande = ["Silverveckan, mars 2027", kontakt ? "Vill bli kontaktad: " + kontakt.value : "", erf ? "Erfarenhet: " + erf.value : "", f.meddelande.value.trim()].filter(Boolean).join("\n").slice(0, 2000);
+        var meddelande = ["Silverveckan, 17–21 mars 2027", kontakt ? "Vill bli kontaktad: " + kontakt.value : "", erf ? "Erfarenhet: " + erf.value : "", f.meddelande.value.trim()].filter(Boolean).join("\n").slice(0, 2000);
         var data = { konto: "emelie", email: email, namn: f.namn.value.trim(), telefon: f.telefon.value.trim(), meddelande: meddelande,
           kalla: new URLSearchParams(location.search).get("src") || "silverveckan", webbplats: f.webbplats.value || undefined };
         knapp.disabled = true; knapp.textContent = "Skickar...";
