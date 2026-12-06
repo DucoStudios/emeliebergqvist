@@ -324,4 +324,5 @@ footer .logo-img img{height:84px}
 /* större etiketter ovanför rubrikerna */
 .eyebrow{font-size:1.6rem;margin-bottom:10px}
 .label b{font-size:1.6rem}
-.hero-text .eyebrow,.pill{font-size:inherit}
+.pill{font-size:.82rem}
+@media (max-width:900px){.pill{font-size:.7rem}}
