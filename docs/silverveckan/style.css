@@ -355,3 +355,5 @@ footer .logo-img img{height:84px}
 .till-fakta{display:inline-block;margin-top:16px;font-weight:600;color:var(--shutter);text-underline-offset:4px}
 .till-fakta i{font-size:.8em;margin-left:6px}
 #fakta{scroll-margin-top:90px}
+
+@media (max-width:900px){.hero2{background:linear-gradient(180deg,var(--limestone) 0 calc(100% - 490px),var(--puder) calc(100% - 490px) 100%)}}
