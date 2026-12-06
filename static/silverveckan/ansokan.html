@@ -16,13 +16,18 @@
 
 <section style="padding-top:64px">
   <div class="wrap grid">
-    <div class="label"><b>Ansökan</b>Tar två minuter</div>
+    <div class="label"><b>Fråga</b>Tar en minut</div>
     <div class="body"><h1 style="font-size:clamp(2.2rem,4.6vw,3.8rem)">Vill du prata först?</h1>
-    <p style="margin-top:24px;color:var(--ink-2)">Skriv några rader så ringer Emelie dig inom två dagar och svarar på allt om veckan, boendet och resan. Vill du hellre boka direkt kan du <a href="betala.html">säkra din plats här</a>.</p></div>
+    <p style="margin-top:24px;color:var(--ink-2)">Skriv några rader så ringer eller sms:ar Emelie dig inom två dagar, du väljer själv, och svarar på allt om veckan, boendet och resan. Vill du hellre boka direkt kan du <a href="betala.html">säkra din plats här</a>.</p></div>
     <form class="form" id="ansokan" novalidate>
       <label for="n">Namn</label><input id="n" name="namn" required autocomplete="name">
       <label for="e">E-post</label><input id="e" name="email" type="email" required autocomplete="email">
-      <label for="t">Telefon <small>så att Emelie kan ringa</small></label><input id="t" name="telefon" type="tel" required autocomplete="tel">
+      <label for="t">Telefon</label><input id="t" name="telefon" type="tel" required autocomplete="tel">
+      <label>Hur vill du att Emelie hör av sig?</label>
+      <div class="choice">
+        <label><input type="radio" name="kontakt" value="Ring mig" checked> Ring mig</label>
+        <label><input type="radio" name="kontakt" value="Sms:a mig"> Sms:a mig</label>
+      </div>
       <label>Har du gjort silversmide förut?</label>
       <div class="choice">
         <label><input type="radio" name="erf" value="Nej, aldrig" required> Nej, aldrig</label>
@@ -49,7 +54,8 @@
         var email = f.email.value.trim(), erf = f.querySelector("input[name=erf]:checked");
         if (!f.namn.value.trim() || !f.telefon.value.trim()) { svar.textContent = "Fyll i namn och telefon."; return; }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { svar.textContent = "Skriv en giltig e-postadress."; return; }
-        var meddelande = ["Silverveckan, mars 2027", erf ? "Erfarenhet: " + erf.value : "", f.meddelande.value.trim()].filter(Boolean).join("\n").slice(0, 2000);
+        var kontakt = f.querySelector("input[name=kontakt]:checked");
+        var meddelande = ["Silverveckan, mars 2027", kontakt ? "Vill bli kontaktad: " + kontakt.value : "", erf ? "Erfarenhet: " + erf.value : "", f.meddelande.value.trim()].filter(Boolean).join("\n").slice(0, 2000);
         var data = { konto: "emelie", email: email, namn: f.namn.value.trim(), telefon: f.telefon.value.trim(), meddelande: meddelande,
           kalla: new URLSearchParams(location.search).get("src") || "silverveckan", webbplats: f.webbplats.value || undefined };
         knapp.disabled = true; knapp.textContent = "Skickar...";
