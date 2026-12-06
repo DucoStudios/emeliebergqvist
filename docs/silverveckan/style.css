@@ -326,3 +326,7 @@ footer .logo-img img{height:84px}
 .label b{font-size:1.6rem}
 .pill{font-size:.82rem}
 @media (max-width:900px){.pill{font-size:.7rem}}
+
+.faq summary{font-size:1.5rem;line-height:1.25}
+.faq details p{font-size:1rem}
+@media (max-width:560px){.faq summary{font-size:1.25rem}}
