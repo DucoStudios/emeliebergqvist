@@ -330,3 +330,6 @@ footer .logo-img img{height:84px}
 .faq summary{font-size:1.5rem;line-height:1.25}
 .faq details p{font-size:1rem}
 @media (max-width:560px){.faq summary{font-size:1.25rem}}
+
+.top .logo-img img{height:80px}
+@media (max-width:560px){.top .logo-img img{height:60px}}
