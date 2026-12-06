@@ -320,3 +320,8 @@ footer .logo-img img{height:84px}
 
 .steps .steps-end{display:block;border-top:1px solid var(--line);padding-top:24px;margin:0;font-size:clamp(1.3rem,2.2vw,1.7rem)}
 .steps .steps-end::before{content:none}
+
+/* större etiketter ovanför rubrikerna */
+.eyebrow{font-size:1.6rem;margin-bottom:10px}
+.label b{font-size:1.6rem}
+.hero-text .eyebrow,.pill{font-size:inherit}
