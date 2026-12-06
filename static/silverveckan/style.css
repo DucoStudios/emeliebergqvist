@@ -295,3 +295,13 @@ footer .logo-img img{height:104px}
 .stay h3 em{font-family:var(--script);font-style:normal;font-weight:400;color:var(--shutter)}
 .stay p{color:var(--ink)}
 .stay .not{margin-top:8px}
+
+.person .lead-host{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--shutter);margin-bottom:12px}
+
+.people{grid-template-columns:1fr}
+.person.host{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,48px);align-items:start}
+.person.host img{margin:0}
+.person.host .host-text p{color:var(--ink-2);font-size:1.02rem}
+.person.host .host-text h3{font-size:1.8rem;margin-bottom:6px}
+@media (max-width:760px){.person.host{grid-template-columns:1fr}}
+.person.host .host-text .lead-host{font-family:var(--serif);font-style:italic;font-size:1.3rem;line-height:1.35;color:var(--shutter);margin-bottom:14px}
