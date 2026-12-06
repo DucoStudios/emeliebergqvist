@@ -286,3 +286,6 @@ footer .logo-img img{height:104px}
 .how-img{margin:24px 0 0}
 .how-img img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 62%;border-radius:999px 999px 6px 6px}
 @media (max-width:900px){.how-img{max-width:360px}}
+
+.day .daytext p{margin:0 0 10px}
+.day .daytext p:last-child{margin-bottom:0}
